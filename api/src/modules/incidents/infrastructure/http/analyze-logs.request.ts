@@ -3,6 +3,7 @@ import { z } from 'zod';
 export const analyzeLogsRequestSchema = z.object({
   format: z.enum(['text', 'json', 'jsonl']),
   content: z.string(),
+  persist: z.boolean().optional().default(false),
 });
 
 export type AnalyzeLogsRequest = z.infer<typeof analyzeLogsRequestSchema>;

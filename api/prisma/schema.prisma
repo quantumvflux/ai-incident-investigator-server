@@ -14,3 +14,63 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+model LogBatch {
+  id                String    @id @default(cuid())
+  sourceFormat      String
+  totalRecords      Int
+  parsedCount       Int
+  failedCount       Int
+  skippedEmptyCount Int
+  errorsByCode      Json
+  createdAt         DateTime  @default(now())
+  entries           LogEntry[]
+  incidents         Incident[]
+}
+
+model LogEntry {
+  id          String          @id @default(cuid())
+  batchId     String
+  batch       LogBatch        @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  entryIndex  Int
+  timestamp   DateTime?
+  level       String
+  sourceLevel String?
+  service     String?
+  message     String
+  metadata    Json
+  raw         String
+  incidents   IncidentEntry[]
+
+  @@unique([batchId, entryIndex])
+  @@index([batchId])
+}
+
+model Incident {
+  id                String          @id @default(cuid())
+  batchId           String
+  batch             LogBatch        @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  fingerprint       String
+  normalizedMessage String
+  service           String?
+  level             String
+  severity          String
+  occurrences       Int
+  firstSeen         DateTime?
+  lastSeen          DateTime?
+  createdAt         DateTime        @default(now())
+  entries           IncidentEntry[]
+
+  @@index([batchId])
+  @@index([fingerprint])
+}
+
+model IncidentEntry {
+  incidentId String
+  entryId    String
+  incident   Incident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  entry      LogEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+
+  @@id([incidentId, entryId])
+  @@index([entryId])
+}

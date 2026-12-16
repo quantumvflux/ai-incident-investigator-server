@@ -9,7 +9,7 @@
     "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js",
     "test:watch": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --watch",
     "test:pnpm": "pnpm node --experimental-vm-modules ./node_modules/jest/bin/jest.js",
-    "db:generate": "prisma generate",
+    "db:generate": "prisma generate && node scripts/fix-generated-imports.mjs",
     "db:push": "prisma db push",
     "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db seed"
