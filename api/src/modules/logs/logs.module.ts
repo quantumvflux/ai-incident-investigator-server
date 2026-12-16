@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { parsePlainTextLog } from './parsers/plain-text.parser';
+import { parsePlainTextLog } from './parsers/plain-text.parser.js';
 
 @Module({
   providers: [],

@@ -1,4 +1,4 @@
-import { parseJsonLog } from './json.parser';
+import { parseJsonLog } from './json.parser.js';
 
 describe('parseJsonLog', () => {
   it('returns EMPTY_INPUT for blank input', () => {

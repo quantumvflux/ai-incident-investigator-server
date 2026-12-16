@@ -1,3 +1,5 @@
+import type { LogLevel } from '../enums/log-level.js';
+
 interface LogEntry {
   timestamp: Date | null;
   level: LogLevel;

@@ -1,10 +1,10 @@
-import { parseJsonLog } from './json.parser';
-import { parseJsonLinesLog } from './jsonl.parser';
-import { parsePlainTextLog } from './plain-text.parser';
-import type { LogSourceFormat } from '../domain/enums/log-source-format';
-import type { ParsingResult } from '../domain/types/parsing-result';
-import { createParsingResult } from '../domain/parsing-result';
-import type { ParseError } from '../domain/types/parse-error';
+import { parseJsonLog } from './json.parser.js';
+import { parseJsonLinesLog } from './jsonl.parser.js';
+import { parsePlainTextLog } from './plain-text.parser.js';
+import type { LogSourceFormat } from '../domain/enums/log-source-format.js';
+import type { ParsingResult } from '../domain/types/parsing-result.js';
+import { createParsingResult } from '../domain/parsing-result.js';
+import type { ParseError } from '../domain/types/parse-error.js';
 
 /**
  * Parses log input for a known format and returns a result with entries,

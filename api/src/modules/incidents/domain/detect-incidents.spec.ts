@@ -1,18 +1,19 @@
-import type { NormalizedLogEntry } from '../../logs/domain/types/normalized-log-entry';
-import { detectIncidents } from './detect-incidents';
+import type { NormalizedLogEntry } from '../../logs/domain/types/normalized-log-entry.js';
+import { detectIncidents } from './detect-incidents.js';
 
 function entry(
   overrides: Partial<NormalizedLogEntry> & Pick<NormalizedLogEntry, 'message'>,
 ): NormalizedLogEntry {
+  const { message, ...rest } = overrides;
   return {
     timestamp: null,
     level: 'ERROR',
     sourceLevel: 'ERROR',
     service: 'api',
-    message: overrides.message,
     metadata: {},
-    raw: overrides.message,
-    ...overrides,
+    raw: message,
+    message,
+    ...rest,
   };
 }
 

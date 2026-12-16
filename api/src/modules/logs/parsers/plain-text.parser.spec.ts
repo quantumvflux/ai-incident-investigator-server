@@ -1,4 +1,4 @@
-import { parsePlainTextLog } from './plain-text.parser';
+import { parsePlainTextLog } from './plain-text.parser.js';
 
 describe('parsePlainTextLog', () => {
   it('returns EMPTY_INPUT for empty or whitespace-only input', () => {

@@ -1,5 +1,5 @@
-import type { LogSourceFormat } from '../enums/log-source-format';
-import type { ParseResult } from './parse-result';
+import type { LogSourceFormat } from '../enums/log-source-format.js';
+import type { ParseResult } from './parse-result.js';
 
 export interface ParsingResultSummary {
   /** Total number of considered lines/records (parsed + failed + skipped empty). */

@@ -1,4 +1,4 @@
-import { parseLogsByFormat } from './parse-logs-by-format';
+import { parseLogsByFormat } from './parse-logs-by-format.js';
 
 describe('parseLogsByFormat', () => {
   it('dispatches text input to the plain-text parser and returns a summary', () => {

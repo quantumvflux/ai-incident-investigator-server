@@ -1,7 +1,7 @@
-import type { NormalizedLogEntry } from '../domain/types/normalized-log-entry';
-import type { ParseResult } from '../domain/types/parse-result';
-import { normalizeLogLevel } from '../domain/level-normalization';
-import { finalizeNormalizedEntry } from '../domain/finalize-normalized-entry';
+import type { NormalizedLogEntry } from '../domain/types/normalized-log-entry.js';
+import type { ParseResult } from '../domain/types/parse-result.js';
+import { normalizeLogLevel } from '../domain/level-normalization.js';
+import { finalizeNormalizedEntry } from '../domain/finalize-normalized-entry.js';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);

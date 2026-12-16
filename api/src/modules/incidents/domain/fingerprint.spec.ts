@@ -1,4 +1,4 @@
-import { computeFingerprint, normalizeMessageForFingerprint } from './fingerprint';
+import { computeFingerprint, normalizeMessageForFingerprint } from './fingerprint.js';
 
 describe('normalizeMessageForFingerprint', () => {
   it('lowercases, trims and collapses whitespace', () => {

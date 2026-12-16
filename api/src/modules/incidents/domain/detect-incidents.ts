@@ -1,8 +1,8 @@
-import type { NormalizedLogEntry } from '../../logs/domain/types/normalized-log-entry';
-import type { Incident, IncidentTimelinePoint } from './types/incident';
-import type { IncidentDetectionResult } from './types/incident-detection-result';
-import type { IncidentSeverity } from './enums/incident-severity';
-import { computeFingerprint, normalizeMessageForFingerprint } from './fingerprint';
+import type { NormalizedLogEntry } from '../../logs/domain/types/normalized-log-entry.js';
+import type { Incident, IncidentTimelinePoint } from './types/incident.js';
+import type { IncidentDetectionResult } from './types/incident-detection-result.js';
+import type { IncidentSeverity } from './enums/incident-severity.js';
+import { computeFingerprint, normalizeMessageForFingerprint } from './fingerprint.js';
 
 export interface DetectIncidentsOptions {
   /** Max time gap between consecutive grouped entries. Default: 10 minutes. */

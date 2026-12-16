@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { LOG_LEVELS } from '../enums/log-level';
-import type { NormalizedLogEntry } from '../types/normalized-log-entry';
+import { LOG_LEVELS } from '../enums/log-level.js';
+import type { NormalizedLogEntry } from '../types/normalized-log-entry.js';
 
 export const normalizedLogEntrySchema = z.object({
   timestamp: z.date().nullable(),

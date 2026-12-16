@@ -1,6 +1,6 @@
-import type { LogSourceFormat } from '../enums/log-source-format';
-import type { ParseResult } from './types/parse-result';
-import type { ParsingResult } from './types/parsing-result';
+import type { LogSourceFormat } from './enums/log-source-format.js';
+import type { ParseResult } from './types/parse-result.js';
+import type { ParsingResult } from './types/parsing-result.js';
 
 function countSkippedEmpty(input: string, format: LogSourceFormat): number {
   if (input.trim().length === 0) return 0;

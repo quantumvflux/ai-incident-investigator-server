@@ -1,8 +1,8 @@
-import type { NormalizedLogEntry } from '../domain/types/normalized-log-entry';
-import type { ParseResult } from '../domain/types/parse-result';
-import type { ParseError } from '../domain/types/parse-error';
-import { normalizeLogLevel } from '../domain/level-normalization';
-import { finalizeNormalizedEntry } from '../domain/finalize-normalized-entry';
+import type { NormalizedLogEntry } from '../domain/types/normalized-log-entry.js';
+import type { ParseResult } from '../domain/types/parse-result.js';
+import type { ParseError } from '../domain/types/parse-error.js';
+import { normalizeLogLevel } from '../domain/level-normalization.js';
+import { finalizeNormalizedEntry } from '../domain/finalize-normalized-entry.js';
 
 /**
  * Very small tolerant parser for plain-text logs (.log/.txt).

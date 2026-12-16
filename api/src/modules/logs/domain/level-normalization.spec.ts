@@ -1,4 +1,4 @@
-import { normalizeLogLevel } from './level-normalization';
+import { normalizeLogLevel } from './level-normalization.js';
 
 describe('normalizeLogLevel', () => {
   it('preserves original sourceLevel (Option A, verbatim) and maps canonical levels', () => {

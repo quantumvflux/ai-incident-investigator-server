@@ -1,4 +1,4 @@
-import type { Incident, UngroupedEntry } from './incident';
+import type { Incident, UngroupedEntry } from './incident.js';
 
 export interface IncidentDetectionResult {
   incidents: Incident[];

@@ -1,5 +1,5 @@
-import type { NormalizedLogEntry } from '../types/normalized-log-entry';
-import { normalizedLogEntrySchema } from './schemas/normalized-log-entry.schema';
+import type { NormalizedLogEntry } from './types/normalized-log-entry.js';
+import { normalizedLogEntrySchema } from './schemas/normalized-log-entry.schema.js';
 
 export interface FinalizeNormalizedEntryResult {
   ok: true;

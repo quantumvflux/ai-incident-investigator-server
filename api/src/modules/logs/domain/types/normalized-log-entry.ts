@@ -1,4 +1,4 @@
-import type { LogLevel } from '../enums/log-level';
+import type { LogLevel } from '../enums/log-level.js';
 
 export interface NormalizedLogEntry {
   /** Timestamp parsed if present; null when missing or unparseable (do not invent). */

@@ -1,4 +1,4 @@
-import { analyzeLogs } from './analyze-logs';
+import { analyzeLogs } from './analyze-logs.js';
 
 describe('analyzeLogs', () => {
   it('parses text and detects repeated ERROR incidents', () => {

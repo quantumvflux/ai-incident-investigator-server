@@ -1,4 +1,4 @@
-import { LOG_LEVELS, type LogLevel } from './enums/log-level';
+import { LOG_LEVELS, type LogLevel } from './enums/log-level.js';
 
 export interface NormalizeLogLevelResult {
   /** Canonical level. */

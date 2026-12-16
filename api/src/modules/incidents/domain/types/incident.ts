@@ -1,5 +1,5 @@
-import type { NormalizedLogEntry } from '../../../logs/domain/types/normalized-log-entry';
-import type { IncidentSeverity } from '../enums/incident-severity';
+import type { NormalizedLogEntry } from '../../../logs/domain/types/normalized-log-entry.js';
+import type { IncidentSeverity } from '../enums/incident-severity.js';
 
 export interface IncidentTimelinePoint {
   /** Index of the source entry in the input array. */
