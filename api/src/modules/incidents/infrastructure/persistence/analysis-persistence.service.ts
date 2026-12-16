@@ -1,11 +1,34 @@
 import { Injectable } from '@nestjs/common';
 import type { Prisma } from '../../../../generated/prisma/client.js';
 import type { AnalyzeLogsResult } from '../../application/analyze-logs.js';
-import { PrismaService } from './prisma.service.js';
+import { PrismaService } from '../../../database/prisma.service.js';
 
 export interface PersistedAnalysis {
   batchId: string;
   incidentIds: string[];
+}
+
+export interface PersistedIncidentEntry {
+  entryIndex: number;
+  timestamp: Date | null;
+  level: string;
+  service: string | null;
+  message: string;
+  metadata: unknown;
+  raw: string;
+}
+
+export interface PersistedIncident {
+  id: string;
+  fingerprint: string;
+  normalizedMessage: string;
+  service: string | null;
+  level: string;
+  severity: string;
+  occurrences: number;
+  firstSeen: Date | null;
+  lastSeen: Date | null;
+  entries: PersistedIncidentEntry[];
 }
 
 @Injectable()
@@ -87,8 +110,8 @@ export class AnalysisPersistenceService {
     });
   }
 
-  async getIncident(id: string) {
-    return this.prisma.client.incident.findUnique({
+  async getIncident(id: string): Promise<PersistedIncident | null> {
+    const incident = await this.prisma.client.incident.findUnique({
       where: { id },
       include: {
         entries: {
@@ -97,5 +120,27 @@ export class AnalysisPersistenceService {
         },
       },
     });
+    if (!incident) return null;
+
+    return {
+      id: incident.id,
+      fingerprint: incident.fingerprint,
+      normalizedMessage: incident.normalizedMessage,
+      service: incident.service,
+      level: incident.level,
+      severity: incident.severity,
+      occurrences: incident.occurrences,
+      firstSeen: incident.firstSeen,
+      lastSeen: incident.lastSeen,
+      entries: incident.entries.map(({ entry }) => ({
+        entryIndex: entry.entryIndex,
+        timestamp: entry.timestamp,
+        level: entry.level,
+        service: entry.service,
+        message: entry.message,
+        metadata: entry.metadata,
+        raw: entry.raw,
+      })),
+    };
   }
 }

@@ -1,7 +1,7 @@
 import { jest } from '@jest/globals';
 import { analyzeLogs } from '../../application/analyze-logs.js';
 import { AnalysisPersistenceService } from './analysis-persistence.service.js';
-import type { PrismaService } from './prisma.service.js';
+import type { PrismaService } from '../../../database/prisma.service.js';
 
 describe('AnalysisPersistenceService', () => {
   it('saves the batch, entries, incidents and timeline links in one transaction', async () => {
