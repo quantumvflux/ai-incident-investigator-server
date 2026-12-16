@@ -41,4 +41,21 @@ describe('parseJsonLog', () => {
     expect(result.entries).toHaveLength(0);
     expect(result.errors[0].code).toBe('INVALID_JSON');
   });
+
+  it('trims service and falls back message from raw when message is empty', () => {
+    const input = JSON.stringify({ level: 'INFO', message: '   ', service: '  my-svc  ' });
+    const result = parseJsonLog(input);
+    expect(result.errors).toHaveLength(0);
+    expect(result.entries).toHaveLength(1);
+    expect(result.entries[0].service).toBe('my-svc');
+    expect(result.entries[0].message.length).toBeGreaterThan(0);
+  });
+
+  it('sets timestamp null when timestamp is invalid', () => {
+    const input = JSON.stringify({ level: 'INFO', message: 'hi', timestamp: 'not-a-date' });
+    const result = parseJsonLog(input);
+    expect(result.errors).toHaveLength(0);
+    expect(result.entries).toHaveLength(1);
+    expect(result.entries[0].timestamp).toBeNull();
+  });
 });

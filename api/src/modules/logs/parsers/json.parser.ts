@@ -2,6 +2,7 @@ import type { NormalizedLogEntry } from '../domain/types/normalized-log-entry';
 import type { ParseResult } from '../domain/types/parse-result';
 import type { ParseError } from '../domain/types/parse-error';
 import { normalizeLogLevel } from '../domain/level-normalization';
+import { finalizeNormalizedEntry } from '../domain/finalize-normalized-entry';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -25,8 +26,7 @@ function pickTimestamp(obj: Record<string, unknown>): Date | null {
 function pickService(obj: Record<string, unknown>): string | null {
   const raw = obj.service ?? obj.serviceName ?? obj.app ?? obj.application ?? obj.logger;
   if (raw === null || raw === undefined) return null;
-  const s = String(raw).trim();
-  return s.length > 0 ? s : null;
+  return String(raw);
 }
 
 function pickMessage(obj: Record<string, unknown>): string {
@@ -78,15 +78,22 @@ export function parseJsonLog(input: string): ParseResult {
     const service = pickService(rec);
     const message = pickMessage(rec);
 
-    entries.push({
+    const finalized = finalizeNormalizedEntry({
       timestamp,
       level,
       sourceLevel,
       service,
       message,
-      metadata: { ...rec },
+      metadata: rec,
       raw,
     });
+
+    if (!finalized.ok) {
+      errors.push({ index: i, code: 'INVALID_ENTRY', message: finalized.message, raw });
+      continue;
+    }
+
+    entries.push(finalized.entry);
   }
 
   return { entries, errors };

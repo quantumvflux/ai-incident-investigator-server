@@ -2,6 +2,7 @@ import type { NormalizedLogEntry } from '../domain/types/normalized-log-entry';
 import type { ParseResult } from '../domain/types/parse-result';
 import type { ParseError } from '../domain/types/parse-error';
 import { normalizeLogLevel } from '../domain/level-normalization';
+import { finalizeNormalizedEntry } from '../domain/finalize-normalized-entry';
 
 /**
  * Very small tolerant parser for plain-text logs (.log/.txt).
@@ -38,7 +39,16 @@ export function parsePlainTextLog(input: string): ParseResult {
 
     try {
       const entry = parseLine(rawLine, i);
-      entries.push(entry);
+      if (entry.kind === 'entry') {
+        entries.push(entry.entry);
+      } else {
+        errors.push({
+          index: i,
+          code: entry.code,
+          message: entry.message,
+          raw: rawLine,
+        });
+      }
     } catch (err) {
       errors.push({
         index: i,
@@ -57,7 +67,11 @@ const LEVEL_TOKEN_REGEX =
 
 const ISO_TIMESTAMP_REGEX = /^(\d{4}-\d{2}-\d{2}[T\s]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?)/;
 
-function parseLine(rawLine: string, _index: number): NormalizedLogEntry {
+type ParseLineResult =
+  | { kind: 'entry'; entry: NormalizedLogEntry }
+  | { kind: 'error'; code: 'UNPARSEABLE_LINE' | 'INVALID_ENTRY'; message: string };
+
+function parseLine(rawLine: string, _index: number): ParseLineResult {
   let timestamp: Date | null = null;
   let working = rawLine;
 
@@ -92,13 +106,19 @@ function parseLine(rawLine: string, _index: number): NormalizedLogEntry {
 
   const { level, sourceLevel } = normalizeLogLevel(sourceLevelRaw);
 
-  return {
+  const finalized = finalizeNormalizedEntry({
     timestamp,
     level,
     sourceLevel,
     service: null,
-    message: message.length > 0 ? message : rawLine.trim(),
+    message,
     metadata: {},
     raw: rawLine,
-  };
+  });
+
+  if (!finalized.ok) {
+    return { kind: 'error', code: 'INVALID_ENTRY', message: finalized.message };
+  }
+
+  return { kind: 'entry', entry: finalized.entry };
 }

@@ -3,6 +3,7 @@ export type ParseErrorCode =
   | 'UNPARSEABLE_LINE'
   | 'INVALID_JSON'
   | 'UNSUPPORTED_FORMAT'
+  | 'INVALID_ENTRY'
   | 'UNKNOWN';
 
 export interface ParseError {
